@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitor de Código</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body {
+  margin: 0;
+  background: #0f172a;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  background: #2563eb;
+  color: white;
+}
+
+#reader {
+  display: none;
+  margin-top: 20px;
+}
+
+#resultado {
+  display: none;
+  margin-top: 20px;
+  background: white;
+  color: black;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Leitor de Código</h2>
+
+  <button onclick="iniciarLeitura()">📷 Ler Código de Barras</button>
+
+  <div id="reader"></div>
+
+  <div id="resultado"></div>
+
+  <button id="novo" onclick="novaLeitura()" style="display:none;">
+    🔄 Nova Leitura
+  </button>
+
+</div>
+
+<script>
+let scanner;
+
+function iniciarLeitura() {
+  document.getElementById("reader").style.display = "block";
+  document.getElementById("resultado").style.display = "none";
+
+  scanner = new Html5Qrcode("reader");
+
+  scanner.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: 250 },
+    (decodedText) => {
+      scanner.stop();
+
+      document.getElementById("reader").style.display = "none";
+      document.getElementById("resultado").style.display = "block";
+      document.getElementById("resultado").innerText = decodedText;
+      document.getElementById("novo").style.display = "block";
+    }
+  );
+}
+
+function novaLeitura() {
+  document.getElementById("resultado").style.display = "none";
+  document.getElementById("novo").style.display = "none";
+}
+</script>
+
+</body>
+</html>
