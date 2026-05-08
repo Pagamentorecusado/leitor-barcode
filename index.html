@@ -8,47 +8,51 @@
 <script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
-body {
-  margin: 0;
-  background: #0f172a;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+body{
+    margin:0;
+    background:#0f172a;
+    font-family:Arial,sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
 }
 
-.container {
-  width: 90%;
-  max-width: 400px;
-  text-align: center;
+.container{
+    width:90%;
+    max-width:400px;
+    text-align:center;
 }
 
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 15px;
-  border: none;
-  border-radius: 12px;
-  font-size: 18px;
-  background: #2563eb;
-  color: white;
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    margin-top:15px;
 }
 
-#reader {
-  display: none;
-  margin-top: 20px;
+#reader{
+    width:100%;
+    margin-top:20px;
+    display:none;
+    overflow:hidden;
+    border-radius:14px;
 }
 
-#resultado {
-  display: none;
-  margin-top: 20px;
-  background: white;
-  color: black;
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 18px;
+#resultado{
+    margin-top:20px;
+    background:white;
+    color:black;
+    padding:16px;
+    border-radius:14px;
+    font-size:18px;
+    word-break:break-all;
+    display:none;
 }
 </style>
 </head>
@@ -57,47 +61,74 @@ button {
 
 <div class="container">
 
-  <h2>Leitor de Código</h2>
+<h2>Leitor de Código</h2>
 
-  <button onclick="iniciarLeitura()">📷 Ler Código de Barras</button>
+<button id="btnLer">
+📷 Ler Código de Barras
+</button>
 
-  <div id="reader"></div>
+<div id="reader"></div>
 
-  <div id="resultado"></div>
+<div id="resultado"></div>
 
-  <button id="novo" onclick="novaLeitura()" style="display:none;">
-    🔄 Nova Leitura
-  </button>
+<button id="btnNovo" style="display:none;">
+🔄 Nova Leitura
+</button>
 
 </div>
 
 <script>
+
 let scanner;
 
-function iniciarLeitura() {
-  document.getElementById("reader").style.display = "block";
-  document.getElementById("resultado").style.display = "none";
+const btnLer = document.getElementById("btnLer");
+const btnNovo = document.getElementById("btnNovo");
+const resultado = document.getElementById("resultado");
+const reader = document.getElementById("reader");
 
-  scanner = new Html5Qrcode("reader");
+btnLer.addEventListener("click", async () => {
 
-  scanner.start(
-    { facingMode: "environment" },
-    { fps: 10, qrbox: 250 },
-    (decodedText) => {
-      scanner.stop();
+    reader.style.display = "block";
 
-      document.getElementById("reader").style.display = "none";
-      document.getElementById("resultado").style.display = "block";
-      document.getElementById("resultado").innerText = decodedText;
-      document.getElementById("novo").style.display = "block";
+    scanner = new Html5Qrcode("reader");
+
+    try{
+
+        await scanner.start(
+            { facingMode: "environment" },
+            {
+                fps:10,
+                qrbox:{ width:250, height:120 }
+            },
+            (decodedText)=>{
+
+                scanner.stop();
+
+                reader.style.display = "none";
+
+                resultado.style.display = "block";
+                resultado.innerText = decodedText;
+
+                btnNovo.style.display = "block";
+            }
+        );
+
+    }catch(e){
+
+        alert("Erro ao abrir câmera");
+        console.log(e);
+
     }
-  );
-}
 
-function novaLeitura() {
-  document.getElementById("resultado").style.display = "none";
-  document.getElementById("novo").style.display = "none";
-}
+});
+
+btnNovo.addEventListener("click", ()=>{
+
+    resultado.style.display = "none";
+    btnNovo.style.display = "none";
+
+});
+
 </script>
 
 </body>
